@@ -1,1 +1,6 @@
-{"name":"temperatura-piracanjuba","main":"worker/index.js","compatibility_date":"2025-05-01","workers_dev":true}
+{
+  "name": "temperatura-piracanjuba",
+  "main": "worker/index.js",
+  "compatibility_date": "2025-05-01",
+  "workers_dev": true
+}

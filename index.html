@@ -1,33 +1,58 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Piracanjuba • Clima GO</title>
-<link rel="stylesheet" href="style.css">
-<script defer src="app.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6f5">
+  <title>Clima GO · Piracanjuba</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
 </head>
 <body>
-<main>
-<header><b>◒ &nbsp;Clima GO</b><button id="refresh">↻ &nbsp;Atualizar</button></header>
-<section class="hero">
-<svg viewBox="0 0 900 340" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
-<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#a4dcf1"/><stop offset="1" stop-color="#fff1ba"/></linearGradient></defs>
-<path fill="url(#sky)" d="M0 0H900V340H0z"/>
-<circle cx="723" cy="135" r="105" fill="#fff7d0" opacity=".38"/><circle cx="723" cy="135" r="76" fill="#fff8c7"/>
-<path fill="#8eb7a3" d="M0 305Q220 296 550 178T950 150V340H0"/>
-<path fill="#508e7a" d="M0 322Q325 181 548 234T900 182V340H0"/>
-<path fill="#256459" d="M0 340Q210 253 495 294T900 222V340"/>
-<path fill="#124541" d="M0 340Q350 312 550 320T900 284V340"/>
-<g fill="none" stroke="#304f50" stroke-width="3" stroke-linecap="round"><path d="M531 86q9 0 15 8 6-10 15-11M574 66q6 0 11 5 3-7 11-8M788 69q7 1 12 7 4-8 12-8"/></g>
-</svg>
-<div><small id="stamp">GOIÁS &nbsp; / &nbsp; BRASIL</small><h1>Piracanjuba</h1>
-<strong id="temp">—</strong><p id="feel">Temperatura estimada</p></div>
-</section>
-<div class="line"><span role="status" id="status">Consultando a API…</span><button id="demo">Usar exemplo</button></div>
-<section class="card"><div class="line"><h2>Previsão diária</h2>
-<select id="days" aria-label="Período de previsão"><option value="7">7 dias</option><option value="3">3 dias</option><option value="1">Hoje</option></select></div>
-<p class="legend">Mínima &nbsp;→&nbsp; Máxima &nbsp; · &nbsp; °C</p>
-<div id="forecast"></div></section>
-<details><summary>Ver resposta da API</summary><p id="request"></p><pre id="json"></pre></details>
-<footer>Estimativas de modelos meteorológicos · Horário de Brasília<br>Dados de <a href="https://open-meteo.com/">Open-Meteo</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></footer>
-</main></body></html>
+  <main>
+    <header>
+      <b class="brand"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#174d46"/><circle cx="21" cy="14" r="7" fill="#ffd579"/><path d="M6 23Q12 17 18 21T30 20M9 27Q14 23 19 26T27 26" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>Clima GO</b>
+      <button id="refresh"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10a9 9 0 1 0-1 7M21 3v7h-7"/></svg>Atualizar</button>
+    </header>
+    <section class="hero">
+      <svg viewBox="0 0 600 360" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#b4dfea"/><stop offset=".77" stop-color="#fff0c5"/></linearGradient>
+          <linearGradient id="hill"><stop stop-color="#699f91"/><stop offset="1" stop-color="#398477"/></linearGradient>
+        </defs>
+        <path d="M0 0H600V360H0z" fill="url(#sky)"/>
+        <circle cx="432" cy="150" r="121" fill="#fff2bb" opacity=".25"/>
+        <circle cx="432" cy="150" r="96" fill="#fff2bb" opacity=".46"/>
+        <circle cx="432" cy="150" r="75" fill="#ffdc84"/>
+        <path d="M0 240Q100 254 240 197T465 190T600 133V360H0" fill="#98bcab"/>
+        <path d="M0 275Q142 173 314 226T600 184V360H0" fill="url(#hill)"/>
+        <path d="M0 314Q112 211 335 264T600 242V360H0" fill="#22665e"/>
+        <path d="M0 360Q180 308 344 319T600 274V360" fill="#164941"/>
+        <path d="M270 105q9 0 15 7 4-9 15-11m-62 28q7 0 11 5 5-7 12-8" fill="none" stroke="#33615d" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <div class="summary">
+        <span id="stamp">GOIÁS · BRASIL</span>
+        <h1>Piracanjuba</h1>
+        <strong id="temp">—</strong>
+        <p id="feel">Consultando a temperatura…</p>
+      </div>
+    </section>
+    <div class="status" role="status"><span id="state">Consultando</span><span id="latency"></span></div>
+    <section class="forecast">
+      <div class="heading">
+        <h2>Previsão diária</h2>
+        <select id="days" aria-label="Período da previsão">
+          <option value="7">7 dias</option><option value="3">3 dias</option><option value="1">Hoje</option>
+        </select>
+      </div>
+      <div id="forecast"></div>
+    </section>
+    <details>
+      <summary>Resposta da API</summary>
+      <p id="request"></p>
+      <pre id="json"></pre>
+    </details>
+    <footer>Estimativas da <a href="https://open-meteo.com/">Open-Meteo</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Horário de Brasília</footer>
+  </main>
+</body>
+</html>

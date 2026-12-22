@@ -1,28 +1,32 @@
 # Clima Piracanjuba
 
-Painel em JavaScript e Node.js que consome a API de temperatura de Piracanjuba, Goiás. Acompanhe a estimativa atual, a sensação térmica e as faixas de temperatura para um, três ou sete dias.
+Painel responsivo e API de temperaturas para Piracanjuba, Goiás. Mostra temperatura estimada, sensação térmica e intervalos de mínima e máxima para um, três ou sete dias. Nenhuma leitura é simulada.
 
-## Rodar
+## Usar o painel
 
-Com Node.js 20 ou superior, execute `node server.mjs` e abra http://localhost:3030/. Sem dependências externas para instalar.
+Abra `index.html` diretamente para consultar a Open-Meteo pelo navegador. Para verificar a API do projeto, use Node.js 20 ou superior e execute `node server.mjs`. Abra http://localhost:3030/ e confira o indicador **API Piracanjuba**.
 
-Use **Ver resposta da API** para conferir o JSON, o código HTTP e a duração da requisição. **Usar exemplo** carrega uma amostra fictícia e **Atualizar** consulta a API novamente. Também é possível abrir index.html diretamente em modo de demonstração.
+A seção **Resposta da API** exibe a requisição e o JSON recebido. O painel identifica o serviço consultado, o código HTTP e o tempo total de consulta. Em caso de falha, os valores são removidos.
 
-## Testes
+## Comandos
 
-Execute `node test.mjs` para validar o servidor e a API sem internet. Os testes simulam respostas da fonte e falhas de rede.
+| Comando | Função |
+| --- | --- |
+| `node build.mjs` | Valida a sintaxe e reúne a versão executável em dist/ |
+| `node test.mjs` | Testa rotas, métodos e parâmetros sem consultar o serviço externo |
+| `node test.mjs --live` | Exige resposta real da fonte nos testes de integração |
+| `node server.mjs` | Inicia o painel e a API sem dependências externas |
 
 ## API
 
-- GET http://localhost:3030/api/v1/atual retorna temperatura estimada e sensação térmica em °C.
-- GET http://localhost:3030/api/v1/temperaturas?dias=3 aceita de 1 a 7 dias.
-- GET http://localhost:3030/docs apresenta o contrato JSON.
+| Rota GET | Resposta |
+| --- | --- |
+| [/api/v1/atual](http://localhost:3030/api/v1/atual) | Temperatura e sensação térmica em °C |
+| [/api/v1/temperaturas?dias=7](http://localhost:3030/api/v1/temperaturas?dias=7) | Condições atuais e previsão para 1 a 7 dias |
+| [/docs](http://localhost:3030/docs) | Fonte, coordenadas e rotas |
 
-O Worker serve apenas a API. Para publicar a API com uma conta Cloudflare, execute `npx wrangler login` e depois `npx wrangler deploy` nesta pasta. Utilize a URL devolvida pelo comando. Para hospedagem Node.js, configure HOST=0.0.0.0 e PORT conforme o serviço e inicie com node server.mjs.
+O servidor mantém as leituras por até cinco minutos em memória. Requisições simultâneas compartilham a mesma consulta. A API retorna HTTP 503 se a fonte falhar e não houver cache válido.
 
-A API permite leitura pública via CORS. Retorna 400 para parâmetros inválidos, 404 para rota desconhecida, 405 para métodos não permitidos e 503 quando não consegue consultar a fonte. Cache de 5 minutos por instância. Monitore o volume de chamadas ao publicar.
+Para publicar somente a API com Cloudflare Workers, use o arquivo wrangler.jsonc. Para servir também o painel em uma hospedagem Node.js, configure HOST e PORT conforme o provedor.
 
-Estimativas da [Open-Meteo](https://open-meteo.com/) para a sede de Piracanjuba, no fuso America/Sao_Paulo. Não são medições de uma estação local. Dados reorganizados e traduzidos, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Mantenha o crédito visível junto aos dados. O serviço gratuito destina-se ao uso não comercial. Consulte os [termos e limites](https://open-meteo.com/en/terms).
-
-[Consultar a fonte em JSON](https://api.open-meteo.com/v1/forecast?latitude=-17.3028&longitude=-49.0167&current=temperature_2m,apparent_temperature&daily=temperature_2m_min,temperature_2m_max&timezone=America%2FSao_Paulo&forecast_days=7)
-
+Dados de [Open-Meteo](https://open-meteo.com/) sob [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), traduzidos e reagrupados. Estimativas meteorológicas para a sede do município no fuso America/Sao_Paulo. O serviço gratuito é destinado a [uso não comercial](https://open-meteo.com/en/terms).
