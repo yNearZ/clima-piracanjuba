@@ -1,0 +1,34 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5ef;color:#133e3b;font:16px system-ui,sans-serif}
+main{width:min(900px,92%);margin:25px auto}
+header,.line,.day{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{margin-bottom:22px;font-size:21px;letter-spacing:-.7px}
+button,select,summary{font:600 14px system-ui;cursor:pointer;color:inherit}
+button,select{border:1px solid #cad9d3;border-radius:30px;background:white;padding:10px 16px}
+button:hover,select:hover{background:#d8efe4}
+button:disabled{opacity:.55}
+.hero{position:relative;overflow:hidden;border-radius:26px;background:#bde7ee}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero div{position:relative;padding:36px 5% 58px;background:linear-gradient(90deg,#d3f1f2 0%,transparent 65%)}
+small{font:bold 12px monospace;letter-spacing:1.2px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(32px,5vw,48px);letter-spacing:-2px}
+strong{font-size:clamp(65px,11vw,100px);letter-spacing:-5px;font-weight:500;line-height:1.25}
+.hero p{font-size:18px}
+.line{margin:14px 0}
+#status,footer,.legend{font-size:14px;color:#46625d}
+#demo{background:transparent;white-space:nowrap}
+.card,details{background:white;border:1px solid #e0e7df;border-radius:22px;padding:20px 4%}
+.card .line{margin-top:0}
+h2{font-size:22px;letter-spacing:-.7px}
+.day{font-variant-numeric:tabular-nums;border-top:1px solid #edf0ee;padding:13px 0}
+.day b{width:115px;text-transform:capitalize}
+.day span{width:60px;text-align:right}
+.track{flex:1;background:#eff4f3;border-radius:20px;height:10px}
+.track i{display:block;background:linear-gradient(90deg,#4dabb5,#e8c85d,#ed894f);height:100%;border-radius:20px;min-width:3px}
+.legend{margin-bottom:15px}
+details{margin:16px 0}
+#request{margin-top:16px;font:13px monospace;overflow-wrap:anywhere}
+pre{background:#103934;color:#c7f8d8;border-radius:14px;overflow:auto;padding:18px;max-height:350px}
+footer{text-align:center;line-height:1.8}a{color:inherit}
+@media(max-width:600px){.hero svg{width:155%;left:-55%}.hero div{background:linear-gradient(90deg,#d3f1f2 0%,#d3f1f2bb 47%,transparent 85%);padding-bottom:74px}.day{gap:6px;font-size:14px}.day b{width:86px}.day span{width:42px}h2{font-size:19px}button,select{padding:9px 11px}}

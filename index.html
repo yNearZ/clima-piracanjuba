@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Piracanjuba • Clima GO</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<main>
+<header><b>◒ &nbsp;Clima GO</b><button id="refresh">↻ &nbsp;Atualizar</button></header>
+<section class="hero">
+<svg viewBox="0 0 900 340" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#a4dcf1"/><stop offset="1" stop-color="#fff1ba"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0H900V340H0z"/>
+<circle cx="723" cy="135" r="105" fill="#fff7d0" opacity=".38"/><circle cx="723" cy="135" r="76" fill="#fff8c7"/>
+<path fill="#8eb7a3" d="M0 305Q220 296 550 178T950 150V340H0"/>
+<path fill="#508e7a" d="M0 322Q325 181 548 234T900 182V340H0"/>
+<path fill="#256459" d="M0 340Q210 253 495 294T900 222V340"/>
+<path fill="#124541" d="M0 340Q350 312 550 320T900 284V340"/>
+<g fill="none" stroke="#304f50" stroke-width="3" stroke-linecap="round"><path d="M531 86q9 0 15 8 6-10 15-11M574 66q6 0 11 5 3-7 11-8M788 69q7 1 12 7 4-8 12-8"/></g>
+</svg>
+<div><small id="stamp">GOIÁS &nbsp; / &nbsp; BRASIL</small><h1>Piracanjuba</h1>
+<strong id="temp">—</strong><p id="feel">Temperatura estimada</p></div>
+</section>
+<div class="line"><span role="status" id="status">Consultando a API…</span><button id="demo">Usar exemplo</button></div>
+<section class="card"><div class="line"><h2>Previsão diária</h2>
+<select id="days" aria-label="Período de previsão"><option value="7">7 dias</option><option value="3">3 dias</option><option value="1">Hoje</option></select></div>
+<p class="legend">Mínima &nbsp;→&nbsp; Máxima &nbsp; · &nbsp; °C</p>
+<div id="forecast"></div></section>
+<details><summary>Ver resposta da API</summary><p id="request"></p><pre id="json"></pre></details>
+<footer>Estimativas de modelos meteorológicos · Horário de Brasília<br>Dados de <a href="https://open-meteo.com/">Open-Meteo</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></footer>
+</main></body></html>
